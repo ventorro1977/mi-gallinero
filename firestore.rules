@@ -1,0 +1,32 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Quien ha metido bien el código de la familia en su móvil
+    function socio() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/socios/$(request.auth.uid));
+    }
+
+    // El código de la familia: nadie lo puede leer ni cambiar desde la app
+    match /secreto/{doc} {
+      allow read, write: if false;
+    }
+
+    // Alta de un móvil: solo si el código coincide con el guardado en /secreto/pin
+    match /socios/{uid} {
+      allow get: if request.auth != null && request.auth.uid == uid;
+      allow create: if request.auth != null
+        && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['pin', 'alta'])
+        && request.resource.data.pin == get(/databases/$(database)/documents/secreto/pin).data.valor;
+      allow update, delete, list: if false;
+    }
+
+    // Los datos del gallinero: solo los móviles dados de alta
+    match /{coleccion}/{id} {
+      allow read, write: if socio()
+        && coleccion in ['huevos', 'movimientos', 'lotes', 'config'];
+    }
+  }
+}
