@@ -315,7 +315,7 @@ html{-webkit-text-size-adjust:100%}
 <script src="fb/firebase-app-compat.js"></script>
 <script src="fb/firebase-auth-compat.js"></script>
 <script src="fb/firebase-firestore-compat.js"></script>
-<script src="config.js"></script>
+<script src="config.js?v=6"></script>
 <script>
 {
 const GASTOS=[["pienso_pitas","Pienso pitas","kg"],["pienso_pitos","Pienso pitos","kg"],["maiz","Maíz","kg"],["trigo","Trigo","kg"],["otros_g","Otros gastos",""]];
@@ -592,7 +592,7 @@ else{
     db.collection("movimientos").onSnapshot(s=>{S.movs={};s.docs.forEach(d=>S.movs[d.id]=d.data());render();if(!s.metadata.fromCache&&!b++)done()},err=>{$("where").textContent="Error al leer los movimientos ("+err.code+")."});
   };
   /* pantalla de PIN */
-  const LEN=+window.PIN_LEN||4;let pin="";
+  const LEN=+window.PIN_LEN||6;let pin="";
   const dots=()=>{$("dots").innerHTML=Array.from({length:LEN},(_,i)=>`<i class="${i<pin.length?"on":""}"></i>`).join("")};
   $("pad").innerHTML=[1,2,3,4,5,6,7,8,9].map(n=>`<button data-n="${n}">${n}</button>`).join("")+`<button class="bl" data-n="x" aria-label="Borrar">Borrar</button><button data-n="0">0</button><span></span>`;
   const probar=async()=>{$("pinErr").textContent="Comprobando…";
@@ -605,7 +605,7 @@ else{
     try{const d=await fdb.doc("socios/"+u.uid).get();if(d.exists){arrancar();return}}catch(e){}
     $("pin").hidden=false});
 }
-if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{}));
 }
 </script>
 </body>
