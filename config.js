@@ -10,4 +10,4 @@ window.FIREBASE_CONFIG = {
 // Dirección del servicio que lee los tickets (Cloudflare Worker). Vacío = sin fotos de tickets.
 window.TICKETS_URL = "";
 // Número de cifras del código de la familia.
-window.PIN_LEN = 4;
+window.PIN_LEN = 6;
