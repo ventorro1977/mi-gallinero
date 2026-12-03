@@ -312,9 +312,9 @@ html{-webkit-text-size-adjust:100%}
   </section>
 </div>
 
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="fb/firebase-app-compat.js"></script>
+<script src="fb/firebase-auth-compat.js"></script>
+<script src="fb/firebase-firestore-compat.js"></script>
 <script src="config.js"></script>
 <script>
 {
@@ -571,8 +571,10 @@ $("impF").onchange=async e=>{const file=e.target.files[0];e.target.value="";if(!
 /* arranque */
 renderForm();render();
 /* arranque: Firebase + PIN */
-const firebaseOK=window.firebase&&window.FIREBASE_CONFIG&&window.FIREBASE_CONFIG.apiKey;
-if(!firebaseOK){local.load();render();$("where").textContent="Modo de prueba: los datos se guardan solo en este navegador.";}
+const hayConfig=!!(window.FIREBASE_CONFIG&&window.FIREBASE_CONFIG.apiKey);
+const firebaseOK=hayConfig&&!!window.firebase;
+if(hayConfig&&!firebaseOK){$("pin").hidden=false;$("pad").hidden=true;$("dots").hidden=true;$("pinTxt").textContent="No se ha podido abrir. Comprueba que tienes cobertura o wifi y vuelve a abrir la app.";}
+else if(!firebaseOK){local.load();render();$("where").textContent="Modo de prueba: los datos se guardan solo en este navegador.";}
 else{
   firebase.initializeApp(window.FIREBASE_CONFIG);
   const fdb=firebase.firestore();try{fdb.settings({ignoreUndefinedProperties:true,merge:true})}catch(e){}
