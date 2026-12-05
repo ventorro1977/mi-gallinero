@@ -1,5 +1,5 @@
 // Guarda la app en el móvil para que abra rápido y con poca cobertura.
-const CACHE = "gallinero-v4";
+const CACHE = "gallinero-v5";
 const SHELL = ["./", "index.html", "config.js?v=6", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "fb/firebase-app-compat.js", "fb/firebase-auth-compat.js", "fb/firebase-firestore-compat.js"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
